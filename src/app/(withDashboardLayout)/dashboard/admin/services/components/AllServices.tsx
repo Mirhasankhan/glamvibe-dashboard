@@ -44,7 +44,7 @@ const AllServices = () => {
               </TableHead>
               <TableHead>Category</TableHead>        
               <TableHead>Price</TableHead>
-              <TableHead>Overview</TableHead>
+              {/* <TableHead>Overview</TableHead> */}
               <TableHead>Average Rating</TableHead>
               <TableHead>Actions</TableHead>
             </TableRow>
@@ -74,7 +74,7 @@ const AllServices = () => {
                   </TableCell>
                   <TableCell>{service?.category?.categoryName}</TableCell>
                   <TableCell>{service?.price}</TableCell>
-                  <TableCell>{service?.description}</TableCell>
+                  {/* <TableCell>{service?.description}</TableCell> */}
                   <TableCell>{service?.avgRating || "N/A"}</TableCell>
                   <TableCell>
                     <div className="flex items-center gap-2">

@@ -13,7 +13,7 @@ import {
   useCancelBookingMutation,
   useConfirmBookingMutation,
 } from "@/redux/features/booking/booking.api";
-import { Loader2 } from "lucide-react";
+import { Loader } from "lucide-react";
 import { GiConfirmed } from "react-icons/gi";
 import { useState } from "react";
 import Pagination from "@/components/dashboard/pagination";
@@ -39,7 +39,7 @@ const AllBookings = () => {
 
   return (
     <div>
-      <div className="p-5 mt-6 bg-white">
+      <div className="p-5  bg-white">
         <h1 className="text-2xl font-semibold pb-4">Manage Bookings</h1>
         <Table className="rounded-lg min-w-[900px]">
           <TableHeader className="bg-gray-100">
@@ -53,21 +53,12 @@ const AllBookings = () => {
               <TableHead>Service Name</TableHead>
               <TableHead>Price</TableHead>
               <TableHead>Date</TableHead>
-              <TableHead>Start Time</TableHead>
+              <TableHead className="w-full">Start Time</TableHead>
               <TableHead>Status</TableHead>
               <TableHead>Actions</TableHead>
             </TableRow>
           </TableHeader>
-          {isLoading ? (
-            <TableRow>
-              <TableCell colSpan={9} className="text-center py-4 text-gray-500">
-                <Loader2
-                  size={80}
-                  className="animate-spin mx-auto  text-primary"
-                />
-              </TableCell>
-            </TableRow>
-          ) : (
+          {bookings?.length > 0 ? (
             <TableBody>
               {bookings?.map((booking: any) => (
                 <TableRow key={booking.id}>
@@ -128,6 +119,22 @@ const AllBookings = () => {
                 </TableRow>
               ))}
             </TableBody>
+          ) : (
+            <TableRow>
+              <TableCell colSpan={9} className="text-center py-4 text-gray-500">
+                {isLoading ? (
+                  <div>
+                    <Loader
+                      size={30}
+                      className="animate-spin mx-auto  text-primary"
+                    />
+                    <h1>Loading bookings...</h1>
+                  </div>
+                ) : (
+                  "No bookings found"
+                )}
+              </TableCell>
+            </TableRow>
           )}
         </Table>
       </div>
